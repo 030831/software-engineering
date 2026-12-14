@@ -178,7 +178,7 @@ function DemoStoreProvider({ children }) {
           ...s,
           requests: [...s.requests, { id: newId(), team_id: teamId, ...request, created_by: s.currentUserId, status: 'open' }],
         })),
-      // 원하는 시간 투표 (임시). 사람마다 원하는 시간 하나: votes: { [사람 id]: { start, end } }
+      // 원하는 시간 투표. 사람마다 원하는 시간 하나: votes: { [사람 id]: { start, end } }
       setVote: (requestId, slot) =>
         setState((s) => ({
           ...s,

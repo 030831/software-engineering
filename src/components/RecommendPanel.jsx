@@ -48,7 +48,7 @@ function reasonsOf(best) {
 // 흐름: 팀장이 '이 주에 해야 할 일'(주·길이)을 넣음 → 그 주의 빈 구간을 추천 순서대로 보여줌
 // → 구간을 고르고, 그날 시간 막대(When2meet 식: 되는 시간 초록 / 안 되는 시간 빨강)에서 눌러 고르거나 끌어서 고름 → 확정(한 번만)
 // 모두 되는 시간이 없으면 가장 많이 참석할 수 있는 차선책을 보여준다.
-// 또는 고른 시간에 투표해 팀원들이 원하는 시간을 모으고, 그중 하나로 확정 (임시)
+// 또는 고른 시간에 투표해 팀원들이 원하는 시간을 모으고, 그중 하나로 확정
 export default function RecommendPanel({ team, members, leader }) {
   const { state, me, addRequest, scheduleRequest, setVote, clearVote } = useStore()
   const isLeader = team.leader_id === me.id
@@ -77,6 +77,8 @@ export default function RecommendPanel({ team, members, leader }) {
   const fallback = full.length === 0
   const list = fallback ? options : full
   const shown = showAll ? list : list.slice(0, TOP_N)
+  // 보이는 추천의 점수가 모두 같으면(예: 팀원 일정이 없고 선호 시간대가 모두 '보통') 순위를 가를 기준이 없어 이른 시간부터 보인다
+  const allTied = shown.length > 1 && shown.every((o) => Math.round(o.best.score * 10) === Math.round(shown[0].best.score * 10))
   const selected = options.find((o) => optionKey(o) === selectedKey) ?? null
   const myVote = request?.votes?.[me.id] ?? null
   const end = start && addMinutes(start, length)
@@ -163,7 +165,7 @@ export default function RecommendPanel({ team, members, leader }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-[280px_minmax(0,1fr)] gap-6 px-6 pb-6">
+        <div className="grid gap-6 px-6 pb-6 lg:grid-cols-[280px_minmax(0,1fr)]">
           <div className="space-y-1.5 self-start rounded-2xl bg-canvas p-2 text-sm">
             <div className="label px-2 pb-1 pt-1.5">이번에 정해야 할 일정</div>
             {requests.map((r) => (
@@ -227,6 +229,11 @@ export default function RecommendPanel({ team, members, leader }) {
                   </div>
                 )}
 
+                {allTied && (
+                  <div className="rounded-xl bg-canvas px-3.5 py-2.5 text-xs text-stone-600">
+                    추천 시간들의 점수가 모두 같아 이른 시간부터 보여드려요. 팀원들이 <b>설정 → 선호 시간대</b>를 정하면 순위가 갈려요.
+                  </div>
+                )}
                 {list.length > 0 && (
                   <div>
                     <div className="mb-2 flex items-baseline gap-2">

@@ -15,7 +15,7 @@ function toForm(ev, defaultDate, myTeams) {
       startTime: '14:00',
       endTime: '15:00',
       allDay: false,
-      visibility: myTeams.length ? 'team' : 'busy',
+      visibility: 'busy', // 새 일정은 '바쁨'이 기본: 보여 주기로 고른 일정만 팀원에게 보인다
       team_id: myTeams[0]?.id ?? null,
     }
   }
