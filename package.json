@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test scenario-tests/*.test.mjs"
+    "test": "node --test tests/verify-suite.mjs",
+    "test:scenario": "node --test scenario-tests/*.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",
